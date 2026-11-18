@@ -500,14 +500,14 @@ fn update_enemy_jook_animation(
             EnemyJookAnimState::Hurt => {
                 animation_player.play(animation_graph.hurt);
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/jook_hurt.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/jook_hurt.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
             EnemyJookAnimState::Dead => {
                 animation_player.play(animation_graph.dead);
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/jook_dead.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/jook_dead.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
@@ -708,7 +708,7 @@ fn jook_punch_hit_player(
         hitbox.has_hit = true;
 
         commands.spawn((
-            AudioPlayer::new(asset_server.load("sounds/enemy/jook_atk.ogg")),
+            AudioPlayer::new(asset_server.load("sounds/enemy/fi/jook_atk.ogg")),
             PlaybackSettings::DESPAWN,
         ));
 

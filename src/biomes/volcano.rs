@@ -8,7 +8,7 @@ use crate::components::*;
 const FLOOR_SIZE: f32 = 50.0;
 const FLOOR_HEIGHT: f32 = 0.2;
 
-const WARP_DISTANCE: f32 = 2.5;
+const WARP_DISTANCE: f32 = 0.5;
 
 // ค่าเดียวกับ lagoon.rs เพื่อให้ประตูอยู่ในแผ่นที่ 3 ทาง -z
 const LAGOON_TILE_SIZE: f32 = 10.0;

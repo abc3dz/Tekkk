@@ -103,8 +103,8 @@ impl BaseStats {
         max_mp: 0.0,
         attack: 14.0,
         defense: 8.0,
-        critical_rate: 0.0,
-        critical_damage: 0.0,
+        critical_rate: 0.3,
+        critical_damage: 1.5,
     };
     pub const CHOKY: Self = Self {
         max_hp: 650.0,
@@ -125,28 +125,28 @@ impl BaseStats {
         critical_damage: 0.0,
     };
     pub const JOOK: Self = Self {
-        max_hp: 120.0,
+        max_hp: 230.0,
         max_mp: 0.0,
-        attack: 11.0,
-        defense: 6.0,
-        critical_rate: 0.0,
-        critical_damage: 0.0,
+        attack: 15.0,
+        defense: 9.0,
+        critical_rate: 0.3,
+        critical_damage: 1.5,
     };
     pub const JEEK: Self = Self {
-        max_hp: 120.0,
+        max_hp: 230.0,
         max_mp: 0.0,
-        attack: 11.0,
-        defense: 6.0,
-        critical_rate: 0.0,
-        critical_damage: 0.0,
+        attack: 15.0,
+        defense: 9.0,
+        critical_rate: 0.3,
+        critical_damage: 1.5,
     };
     pub const MQTQUEEN: Self = Self {
-        max_hp: 120.0,
+        max_hp: 700.0,
         max_mp: 0.0,
-        attack: 11.0,
-        defense: 6.0,
-        critical_rate: 0.0,
-        critical_damage: 0.0,
+        attack: 19.0,
+        defense: 12.0,
+        critical_rate: 0.7,
+        critical_damage: 3.0,
     };
     
     //lagoon
@@ -267,25 +267,25 @@ impl ElementExpReward {
         inw: ExpRange::new(1,1),
     };
     pub const JOOK: Self = Self {
-        water: ExpRange::new(1, 1),
+        water: ExpRange::new(0,0),
         fire: ExpRange::new(0, 0),
-        wind: ExpRange::new(10, 10),
-        earth: ExpRange::new(0, 0),
-        inw: ExpRange::new(1,1),
+        wind: ExpRange::new(20,20),
+        earth: ExpRange::new(3, 3),
+        inw: ExpRange::new(2,2),
     };
     pub const JEEK: Self = Self {
-        water: ExpRange::new(1, 1),
+        water: ExpRange::new(0,0),
         fire: ExpRange::new(0, 0),
-        wind: ExpRange::new(10, 10),
-        earth: ExpRange::new(0, 0),
-        inw: ExpRange::new(1,1),
+        wind: ExpRange::new(20, 10),
+        earth: ExpRange::new(3, 3),
+        inw: ExpRange::new(2,2),
     };
     pub const MQTQUEEN: Self = Self {
-        water: ExpRange::new(1, 1),
-        fire: ExpRange::new(0, 0),
-        wind: ExpRange::new(10, 10),
+        water: ExpRange::new(0,0),
+        fire: ExpRange::new(5, 5),
+        wind: ExpRange::new(30,30),
         earth: ExpRange::new(0, 0),
-        inw: ExpRange::new(1,1),
+        inw: ExpRange::new(3,3),
     };
     //lagoon
     pub const FROGZY: Self = Self {

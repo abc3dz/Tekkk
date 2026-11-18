@@ -263,7 +263,7 @@ pub fn spawn_hub(
         CurrentScene,
         Sensor,
         Collider::cuboid(2.0, 2.0, 1.0),
-        Transform::from_xyz(16.0, 1.0, -16.0),
+        Transform::from_xyz(14.0, 1.0, -15.0),
         DespawnOnExit(GameScene::Hub),
     ));
     //sound

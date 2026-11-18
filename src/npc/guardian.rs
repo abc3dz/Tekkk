@@ -75,7 +75,7 @@ pub fn spawn_guardian_npc(
             Npc,
             GuardianNpc,
             Transform {
-                translation: Vec3::new(-8.0, 1.25, -6.0),
+                translation: Vec3::new(-8.0, 1.25, -9.0),
                 ..default()
             },
             RigidBody::Static,

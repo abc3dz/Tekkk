@@ -57,3 +57,10 @@ pub struct SceneSpawnPoint {
     pub position: Option<Vec3>,
 }
 
+#[derive(Component)]
+pub struct FloatingWarpParticle {
+    pub base_y: f32,
+    pub phase: f32,
+    pub speed: f32,
+    pub amplitude: f32,
+}

@@ -40,19 +40,6 @@ pub fn spawn_desert(
         Transform::from_xyz(17.5, 1.0, -48.0),
         DespawnOnExit(GameScene::Desert),
     ));
-    let cylinder_material = materials.add(StandardMaterial {
-        base_color: Color::srgba(0.65, 0.9, 1.0, 0.22),
-        alpha_mode: AlphaMode::Blend,
-        unlit: true,
-        ..default()
-    });
-    commands.spawn((
-        Name::new("Warp Cylinder"),
-        Mesh3d(meshes.add(Cylinder::new(1.0, 5.0))),
-        MeshMaterial3d::<StandardMaterial>(cylinder_material),
-        Transform::from_xyz(17.5, 0.0, -48.0),
-        DespawnOnExit(GameScene::Desert),
-    ));
     
     //mountain left
     commands.spawn((
@@ -203,6 +190,65 @@ pub fn spawn_desert(
         MusicAudio,
         DespawnOnExit(GameScene::Desert),
     ));
+
+    // ---------- Warp to Floating Island Particles ----------
+    let floating_warp_center = Vec3::new(17.5, 0.0, -48.0);
+
+    // ใช้แผ่นสี่เหลี่ยมขนาด 1.0 x 1.0 เมตร
+    // แล้วสุ่ม scale 0.5 - 1.5 ทำให้ขนาดจริงอยู่ที่ประมาณ 0.5 - 1.5 เมตร
+    // ถ้าต้องการให้ particle เล็กลงกว่านี้ ให้แก้ base_particle_size เป็น 0.5
+    let base_particle_size = 0.5;
+
+    let min_scale = 0.3;
+    let max_scale = 0.8;
+
+    let particle_mesh = meshes.add(Cuboid::new(
+        base_particle_size,
+        base_particle_size,
+        0.02,
+    ));
+
+    let particle_material = materials.add(StandardMaterial {
+        base_color: Color::srgba(0.30, 0.75, 1.00, 0.90),
+        perceptual_roughness: 0.9,
+        metallic: 0.0,
+        double_sided: true,
+        alpha_mode: AlphaMode::Blend,
+        ..default()
+    });
+
+    let particle_count: u32 = 30;
+
+    for i in 0..particle_count {
+        let angle = hash01(i.wrapping_mul(11u32) + 101u32) * std::f32::consts::TAU;
+        let radius = 0.25 + hash01(i.wrapping_mul(17u32) + 202u32) * 0.70;
+        let base_y = floating_warp_center.y + 0.35 + hash01(i.wrapping_mul(23u32) + 303u32) * 2.10;
+        let scale = min_scale + hash01(i.wrapping_mul(29u32) + 404u32) * (max_scale - min_scale);
+        let phase = hash01(i.wrapping_mul(31u32) + 505u32) * std::f32::consts::TAU;
+        let speed = 0.70 + hash01(i.wrapping_mul(37u32) + 606u32) * 1.30;
+        let amplitude = 0.10 + hash01(i.wrapping_mul(41u32) + 707u32) * 0.35;
+        let position = Vec3::new(
+            floating_warp_center.x + angle.cos() * radius,
+            base_y,
+            floating_warp_center.z + angle.sin() * radius,
+        );
+
+        commands.spawn((
+            Name::new("FloatingIslandWarpParticle"),
+            Mesh3d(particle_mesh.clone()),
+            MeshMaterial3d::<StandardMaterial>(particle_material.clone()),
+            Transform::from_translation(position)
+                .with_scale(Vec3::splat(scale))
+                .with_rotation(Quat::from_rotation_y(phase)),
+            FloatingWarpParticle {
+                base_y,
+                phase,
+                speed,
+                amplitude,
+            },
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
 }
 pub fn go_to_desert(
     mut next_state: ResMut<NextState<GameScene>>,
@@ -222,7 +268,7 @@ pub fn check_warp_to_desert(
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
 
-        if distance < 2.0 {
+        if distance < 0.5 {
             next_state.set(GameScene::LoadingDesert);
         }
     }
@@ -238,7 +284,7 @@ pub fn check_warp_to_hub(
 
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
-        if distance < 2.0 {
+        if distance < 0.5 {
             next_state.set(GameScene::LoadingHub);
         }
     }
@@ -259,4 +305,30 @@ pub fn setup_desert_light(mut commands: Commands) {
         )),
         CurrentScene,
     ));
+}
+
+pub fn hash01(seed: u32) -> f32 {
+    let mut x = seed.wrapping_mul(0x9E37_79B9u32);
+    x ^= x >> 16;
+    x = x.wrapping_mul(0x21F0_AAADu32);
+    x ^= x >> 15;
+    x = x.wrapping_mul(0x735A_2D97u32);
+    x ^= x >> 15;
+
+    x as f32 / u32::MAX as f32
+}
+
+pub fn animate_floating_warp_particles(
+    time: Res<Time>,
+    mut query: Query<(&mut Transform, &FloatingWarpParticle)>,
+) {
+    let t = time.elapsed().as_secs_f32();
+
+    for (mut transform, particle) in &mut query {
+        transform.translation.y = particle.base_y
+            + (t * particle.speed + particle.phase).sin() * particle.amplitude;
+
+        // ถ้าอยากให้หมุนช้า ๆ ด้วย สามารถเปิดบรรทัดนี้ได้ครับ
+        transform.rotation = Quat::from_rotation_y(t * 0.3 + particle.phase);
+    }
 }

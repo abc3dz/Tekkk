@@ -22,13 +22,15 @@ impl Plugin for WorldPlugin {
         .add_plugins(MaterialPlugin::<QuicksandMaterial>::default())
         //flaoting island
         .add_plugins(FiJaarPlugin)
-        .add_plugins(FiJookPlugin)
-        .add_plugins(FiJeekPlugin)
-        .add_plugins(FiMqtqueenPlugin)
+        //.add_plugins(FiJookPlugin)
+        //.add_plugins(FiJeekPlugin)
+        //.add_plugins(FiMqtqueenPlugin)
         //lagoon
         .add_plugins(LgFrogzyPlugin)
         //volcano
         .add_plugins(VnDadaPlugin)
+        
+        //start
         .add_systems(OnEnter(GameScene::LoadingHub), spawn_loading_ui)
         .add_systems(Update, go_to_hub.run_if(in_state(GameScene::LoadingHub)))
         .add_systems(OnExit(GameScene::LoadingHub), cleanup_loading_ui)
@@ -44,7 +46,8 @@ impl Plugin for WorldPlugin {
 
         .add_systems(OnEnter(GameScene::Desert), (spawn_desert, setup_desert_light))
         .add_systems(Update, desert::check_warp_to_hub.run_if(in_state(GameScene::Desert)))
-        .add_systems(Update, floating_island::check_warp_to_floating_island.run_if(in_state(GameScene::Desert))) 
+        .add_systems(Update, floating_island::check_warp_to_floating_island.run_if(in_state(GameScene::Desert)))
+        .add_systems(Update,animate_floating_warp_particles)
         
         .add_systems(OnExit(GameScene::Desert), cleanup_current_scene)
 
@@ -60,6 +63,7 @@ impl Plugin for WorldPlugin {
         .add_systems(OnExit(GameScene::FloatingIsland), cleanup_current_scene)
         //the warp in floating island
         .add_systems(Update, update_local_warp_gates)
+        .add_systems(Update,animate_warp_gate_arrows.run_if(in_state(GameScene::FloatingIsland)))
 
         .add_systems(Update,check_warp_to_lagoon.run_if(in_state(GameScene::FloatingIsland)),)
         // Loading Lagoon

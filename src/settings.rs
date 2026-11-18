@@ -332,8 +332,8 @@ fn settings_input(
             SettingsItem::Resolution => SettingsItem::Back,
             SettingsItem::DisplayMode => SettingsItem::Resolution,
             SettingsItem::MasterVolume => SettingsItem::DisplayMode,
-            SettingsItem::Language => SettingsItem::MasterVolume, // <-- เพิ่ม
-            SettingsItem::Apply => SettingsItem::Language,        // <-- แก้
+            SettingsItem::Language => SettingsItem::MasterVolume,
+            SettingsItem::Apply => SettingsItem::Language,
             SettingsItem::Back => SettingsItem::Apply,
         };
         // commands.spawn((
@@ -350,8 +350,8 @@ fn settings_input(
         settings.selected = match settings.selected {
             SettingsItem::Resolution => SettingsItem::DisplayMode,
             SettingsItem::DisplayMode => SettingsItem::MasterVolume,
-            SettingsItem::MasterVolume => SettingsItem::Language, // <-- เพิ่ม
-            SettingsItem::Language => SettingsItem::Apply,        // <-- เพิ่ม
+            SettingsItem::MasterVolume => SettingsItem::Language,
+            SettingsItem::Language => SettingsItem::Apply,
             SettingsItem::Apply => SettingsItem::Back,
             SettingsItem::Back => SettingsItem::Resolution,
         };

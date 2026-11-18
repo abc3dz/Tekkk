@@ -509,7 +509,7 @@ fn update_enemy_mqtqueen_animation(
                 animation_player.play(animation_graph.hurt);
 
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/mqtqueen_hurt.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/mqtqueen_hurt.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
@@ -517,7 +517,7 @@ fn update_enemy_mqtqueen_animation(
                 animation_player.play(animation_graph.dead);
 
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/mqtqueen_dead.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/mqtqueen_dead.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
@@ -718,7 +718,7 @@ fn mqtqueen_punch_hit_player(
         hitbox.has_hit = true;
 
         commands.spawn((
-            AudioPlayer::new(asset_server.load("sounds/enemy/mqtqueen_atk.ogg")),
+            AudioPlayer::new(asset_server.load("sounds/enemy/fi/mqtqueen_atk.ogg")),
             PlaybackSettings::DESPAWN,
         ));
 

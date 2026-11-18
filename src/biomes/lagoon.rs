@@ -4,7 +4,7 @@ use crate::components::*;
 use crate::cel_shader::*;
 use std::f32::consts::TAU;
 
-const WARP_DISTANCE: f32 = 2.5;
+const WARP_DISTANCE: f32 = 0.5;
 
 #[allow(dead_code)]
 pub const STEP: f32 = 11.2;

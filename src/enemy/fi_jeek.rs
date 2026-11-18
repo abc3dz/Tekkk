@@ -514,14 +514,14 @@ fn update_enemy_jeek_animation(
             EnemyJeekAnimState::Hurt => {
                 animation_player.play(animation_graph.hurt);
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/jeek_hurt.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/jeek_hurt.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
             EnemyJeekAnimState::Dead => {
                 animation_player.play(animation_graph.dead);
                 commands.spawn((
-                    AudioPlayer::new(asset_server.load("sounds/enemy/jeek_dead.ogg")),
+                    AudioPlayer::new(asset_server.load("sounds/enemy/fi/jeek_dead.ogg")),
                     PlaybackSettings::DESPAWN,
                 ));
             }
@@ -722,7 +722,7 @@ fn jeek_punch_hit_player(
         hitbox.has_hit = true;
 
         commands.spawn((
-            AudioPlayer::new(asset_server.load("sounds/enemy/jeek_atk.ogg")),
+            AudioPlayer::new(asset_server.load("sounds/enemy/fi/jeek_atk.ogg")),
             PlaybackSettings::DESPAWN,
         ));
 
