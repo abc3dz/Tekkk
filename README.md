@@ -10,5 +10,3 @@ Hub and Desert
 
 <img src="https://github.com/abc3dz/Tekkk/blob/main/gif/20261020FloatingIsland.gif">
 
-<img src="https://github.com/abc3dz/Tekkk/blob/main/gif/20261020Lagoon2VolcanoCoding.gif">
-
