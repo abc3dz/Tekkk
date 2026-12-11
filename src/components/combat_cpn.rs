@@ -158,6 +158,14 @@ impl BaseStats {
         critical_rate: 0.0,
         critical_damage: 0.0,
     };
+    pub const TADPOLE: Self = Self {
+        max_hp: 140.0,
+        max_mp: 0.0,
+        attack: 12.0,
+        defense: 7.0,
+        critical_rate: 0.0,
+        critical_damage: 0.0,
+    };
     //volcano
     pub const DADA: Self = Self {
         max_hp: 300.0,
@@ -289,6 +297,13 @@ impl ElementExpReward {
     };
     //lagoon
     pub const FROGZY: Self = Self {
+        water: ExpRange::new(10,10),
+        fire: ExpRange::new(1, 1),
+        wind: ExpRange::new(0, 0),
+        earth: ExpRange::new(0, 0),
+        inw: ExpRange::new(1,1),
+    };
+    pub const TADPOLE: Self = Self {
         water: ExpRange::new(10,10),
         fire: ExpRange::new(1, 1),
         wind: ExpRange::new(0, 0),

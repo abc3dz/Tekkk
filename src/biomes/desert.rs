@@ -5,6 +5,8 @@ use avian3d::prelude::*;
 use crate::components::*;
 use crate::cel_shader::*;
 
+use super::cage::*;
+
 pub fn spawn_desert(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
@@ -40,25 +42,45 @@ pub fn spawn_desert(
         Transform::from_xyz(17.5, 1.0, -48.0),
         DespawnOnExit(GameScene::Desert),
     ));
-    
-    //mountain left
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(0.3, 10.0, 100.0),
-        Transform::from_xyz(-25.0, 0.0, 0.0),
-        DespawnOnExit(GameScene::Desert),
-    ));
     //mountain right
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(0.3, 10.0, 110.0),
+        Collider::cuboid(0.3, 20.0, 110.0),
+        Transform::from_xyz(-25.0, 0.0, 0.0),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //mountain left
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.3, 20.0, 110.0),
         Transform::from_xyz(25.0, 0.0, 0.0),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //mountain right connect
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(2.0, 20.0, 5.0),
+        Transform::from_xyz(-25.0, 0.0, -52.0),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //mountain right connect small
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(2.0, 5.0, 4.0),
+        Transform::from_xyz(-24.0, 0.0, -52.6),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //mountain left connect
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.8, 20.0, 5.0),
+        Transform::from_xyz(25.0, 0.0, -52.0).with_rotation(Quat::from_rotation_y(25.0_f32.to_radians())),
         DespawnOnExit(GameScene::Desert),
     ));
     //mountain back
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(100.0, 10.0, 0.3),
+        Collider::cuboid(100.0, 20.0, 0.3),
         Transform::from_xyz(0.0, 0.0, -55.0),
         DespawnOnExit(GameScene::Desert),
     ));
@@ -100,52 +122,99 @@ pub fn spawn_desert(
     //castle base
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(12.3, 2.4, 15.0),
-        Transform::from_xyz(-12.51, 0.0,-49.5),
+        Collider::cuboid(12.0, 2.4, 15.0),
+        Transform::from_xyz(-12.7, 0.0,-49.5),
         DespawnOnExit(GameScene::Desert),
     ));
     //castle right wall
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(1.0, 8.5, 15.0),
+        Collider::cuboid(1.0, 8.8, 15.0),
         Transform::from_xyz(-7.2, 0.0,-49.5),
         DespawnOnExit(GameScene::Desert),
     ));
     //castle left wall
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(1.0, 8.5, 15.0),
+        Collider::cuboid(1.0, 8.8, 15.0),
         Transform::from_xyz(-18.2, 0.0,-49.5),
         DespawnOnExit(GameScene::Desert),
     ));
     //castle back wall
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(12.5, 8.5, 1.0),
-        Transform::from_xyz(-12.6, 0.0,-54.0),
+        Collider::cuboid(12.0, 8.8, 1.0),
+        Transform::from_xyz(-12.7, 0.0,-54.0),
         DespawnOnExit(GameScene::Desert),
     ));
     //castle front left wall
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(4.0, 8.5, 1.0),
-        Transform::from_xyz(-14.95, 0.0,-42.57),
+        Collider::cuboid(4.7, 8.8, 1.0),
+        Transform::from_xyz(-15.5, 0.0,-42.8),
         DespawnOnExit(GameScene::Desert),
     ));
     //castle front right wall
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(4.0, 8.5, 1.0),
-        Transform::from_xyz(-9.58, 0.0,-42.57),
+        Collider::cuboid(4.7, 8.8, 1.0),
+        Transform::from_xyz(-9.58, 0.0,-42.8),
         DespawnOnExit(GameScene::Desert),
     ));
-    //castle front top wall
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(2.0, 1.0, 1.0),
-        Transform::from_xyz(-12.67, 4.20,-42.57),
-        DespawnOnExit(GameScene::Desert),
-    ));
+    //castle front top wall first and last
+    for i in 0..2 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.5, 1.5, 1.5),
+            Transform::from_xyz(-17.83 + i as f32 * 10.6, 4.8, -42.8),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
+    //castle front top wall first and last
+    for i in 0..2 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.5, 1.5, 1.5),
+            Transform::from_xyz(-17.83 + i as f32 * 10.6, 4.8, -53.66),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
+    //castle front top wall center
+    for i in 0..3 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.0, 1.2, 1.0),
+            Transform::from_xyz(-15.5 + i as f32 * 2.8, 4.8, -42.8),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
+    //castle back top wall center
+    for i in 0..3 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.0, 1.2, 1.0),
+            Transform::from_xyz(-15.5 + i as f32 * 2.8, 4.8, -53.93),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
+    //castle left top wall center
+    for i in 0..3 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.0, 1.2, 1.0),
+            Transform::from_xyz(-7.13,4.8,-51.24 + i as f32 * 2.8),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
+    //castle right top wall center
+    for i in 0..3 {
+        commands.spawn((
+            RigidBody::Static,
+            Collider::cuboid(1.0, 1.2, 1.0),
+            Transform::from_xyz(-18.1,4.8,-51.24 + i as f32 * 2.8),
+            DespawnOnExit(GameScene::Desert),
+        ));
+    }
     //castle front stair
     commands.spawn((
         RigidBody::Static,
@@ -153,27 +222,213 @@ pub fn spawn_desert(
         Transform::from_xyz(-12.26, 0.2,-41.07).with_rotation(Quat::from_rotation_x(25f32.to_radians())),
         DespawnOnExit(GameScene::Desert),
     ));
-    //cactus wall
+    //cage
+    //spawn_cage(&mut commands, &asset_server, Transform::from_xyz(-20.0, 0.0, -50.0), GameScene::Desert);
+
+    //cactus wall castle left
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(0.8, 3.2, 0.9),
-        Transform::from_xyz(-18.1, 0.0,3.25),
+        Collider::cuboid(0.8, 3.4, 0.9),
+        Transform::from_xyz(-22.0, 0.0,-46.45),
         DespawnOnExit(GameScene::Desert),
     ));
-    //cactus end
+    //cactus front castle right
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 3.6, 0.9),
+        Transform::from_xyz(-15.71, 0.0,-39.1),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus front castle left
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 3.6, 0.9),
+        Transform::from_xyz(-9.1, 0.0,-39.1),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus between castle and warp
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 3.0, 0.9),
+        Transform::from_xyz(4.7, 0.0,-38.6),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus warp left
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 4.2, 0.9),
+        Transform::from_xyz(15.0, 0.0,-39.1),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus warp right
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 3.2, 0.9),
+        Transform::from_xyz(18.8, 0.0,-38.5),
+        DespawnOnExit(GameScene::Desert),
+    ));    
+    //cactus quicksand 2 top
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 4.0, 0.9),
+        Transform::from_xyz(1.36, 0.0,-11.92),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus quicksand 1 down
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.4, 2.0, 0.9),
+        Transform::from_xyz(-2.7, 0.0,-8.30),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus dry tree 1 top
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.6, 2.5, 0.8),
+        Transform::from_xyz(4.8, 0.0,-6.0),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus dry tree 1 bottom
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.6, 2.5, 0.8),
+        Transform::from_xyz(4.53, 0.0,2.1),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus mountain left end 3
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 4.2, 0.9),
+        Transform::from_xyz(-11.67, 0.0,-5.79),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus mountain left end 2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 4.2, 0.9),
+        Transform::from_xyz(-18.11, 0.0,3.12),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //cactus mountain left end 1
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(0.8, 4.2, 0.9),
         Transform::from_xyz(-7.26, 0.0,8.2),
         DespawnOnExit(GameScene::Desert),
     ));
-    //rock end
+    //dry tree 1 down left
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 4.0, 0.5),
+        Transform::from_xyz(-4.92, 0.0,5.22),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //dry tree 2 down right
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 4.0, 0.5),
+        Transform::from_xyz(3.77, 0.0,6.14),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //dry tree 3 top left
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 4.0, 0.5),
+        Transform::from_xyz(-2.89, 0.0,-2.57),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //dry tree 4 top center
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 4.0, 0.5),
+        Transform::from_xyz(3.59, 0.0,-3.69),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //dry tree 5 top right
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 4.0, 0.5),
+        Transform::from_xyz(6.55, 0.0,-1.91),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 1 start from end/left
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(1.4, 2.9, 1.87),
         Transform::from_xyz(-12.9, 0.0,10.81),
         DespawnOnExit(GameScene::Desert),
     ));
+    //rock row 2/1
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 1.0, 1.6),
+        Transform::from_xyz(-20.76, 0.0,3.02),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 2/2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 1.0, 1.8),
+        Transform::from_xyz(-9.85, 0.0,3.85),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 3/1
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 1.0, 1.8),
+        Transform::from_xyz(-12.2, 0.0,-0.84),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 3/2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 1.0, 1.8),
+        Transform::from_xyz(-5.77, 0.0,1.26),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 4/1 tall
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 2.0, 1.8),
+        Transform::from_xyz(-1.1, 0.0,-8.72),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock row 5/1 small
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 0.5, 0.5),
+        Transform::from_xyz(-3.1, 0.0,-4.95),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock quicksand
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.0, 1.0, 1.6),
+        Transform::from_xyz(1.9, 0.0,-16.7),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock castle front
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.5, 1.0, 0.5),
+        Transform::from_xyz(-14.68, 0.0,-36.2),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock castle right wall
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.8, 1.0, 0.8),
+        Transform::from_xyz(-4.88, 0.0,-47.16),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    //rock warp
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(1.2, 1.5, 1.8),
+        Transform::from_xyz(14.1, 0.0,-42.97),
+        DespawnOnExit(GameScene::Desert),
+    ));
+    
     //end
     commands.spawn((
         RigidBody::Static,
@@ -183,13 +438,7 @@ pub fn spawn_desert(
     ));
     
     
-    //sound
-    commands.spawn((
-        AudioPlayer::new(asset_server.load("sounds/BGM_Dimension.ogg")),
-        PlaybackSettings{mode: bevy::audio::PlaybackMode::Loop, volume:  bevy::audio::Volume::Linear(0.1), ..default()},
-        MusicAudio,
-        DespawnOnExit(GameScene::Desert),
-    ));
+    
 
     // ---------- Warp to Floating Island Particles ----------
     let floating_warp_center = Vec3::new(17.5, 0.0, -48.0);
@@ -249,6 +498,14 @@ pub fn spawn_desert(
             DespawnOnExit(GameScene::Desert),
         ));
     }
+
+    //sound
+    commands.spawn((
+        AudioPlayer::new(asset_server.load("sounds/BGM_Dimension.ogg")),
+        PlaybackSettings{mode: bevy::audio::PlaybackMode::Loop, volume:  bevy::audio::Volume::Linear(0.1), ..default()},
+        MusicAudio,
+        DespawnOnExit(GameScene::Desert),
+    ));
 }
 pub fn go_to_desert(
     mut next_state: ResMut<NextState<GameScene>>,
@@ -268,7 +525,7 @@ pub fn check_warp_to_desert(
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
 
-        if distance < 0.5 {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingDesert);
         }
     }
@@ -284,7 +541,7 @@ pub fn check_warp_to_hub(
 
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
-        if distance < 0.5 {
+        if distance < 1.5 {
             next_state.set(GameScene::LoadingHub);
         }
     }
@@ -323,12 +580,8 @@ pub fn animate_floating_warp_particles(
     mut query: Query<(&mut Transform, &FloatingWarpParticle)>,
 ) {
     let t = time.elapsed().as_secs_f32();
-
     for (mut transform, particle) in &mut query {
-        transform.translation.y = particle.base_y
-            + (t * particle.speed + particle.phase).sin() * particle.amplitude;
-
-        // ถ้าอยากให้หมุนช้า ๆ ด้วย สามารถเปิดบรรทัดนี้ได้ครับ
+        transform.translation.y = particle.base_y + (t * particle.speed + particle.phase).sin() * particle.amplitude;
         transform.rotation = Quat::from_rotation_y(t * 0.3 + particle.phase);
     }
 }

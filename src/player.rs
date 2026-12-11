@@ -9,6 +9,7 @@ use crate::element_drop::*;
 use crate::cel_shader::*;
 use crate::pause_menu::GameMode;
 use crate::biomes::Quicksand;
+use crate::exit_dialog::*;
 
 pub struct PlayerPlugin;
 
@@ -138,7 +139,7 @@ fn player_movement(
     keyboard: Res<ButtonInput<KeyCode>>,
     gamepads: Query<&Gamepad>,
     mut player_query: Query<(&Health,&MoveSpeed,&mut LinearVelocity,&mut Transform,),With<Player>,>,
-    dialog_query: Query<(), With<GuardianDialogUI>>,
+    dialog_query: Query<(), Or<(With<GuardianDialogUI>, With<ExitDialogUI>)>>,
     mut commands: Commands,
     asset_server: Res<AssetServer>,
 ) {
@@ -392,7 +393,7 @@ pub fn player_dash_input(
     player_query: Query<(Entity, &Transform, &PlayerCombo), With<Player>>,
     mut anim_query: Query<(Entity, &mut AnimationPlayer, &mut PlayerAnimState), With<PlayerAnimationTarget>>,
     gamepads: Query<&Gamepad>,
-    dialog_query: Query<(), With<GuardianDialogUI>>,
+    dialog_query: Query<(), Or<(With<GuardianDialogUI>, With<ExitDialogUI>)>>,
 ) {
     if !dialog_query.is_empty() { return }
 
@@ -466,7 +467,7 @@ pub fn player_jump_input(
     mut player_query: Query<&mut LinearVelocity, With<Player>>,
     mut anim_query: Query<(Entity, &mut AnimationPlayer, &mut PlayerAnimState), With<PlayerAnimationTarget>,>,
     gamepads: Query<&Gamepad>,
-    dialog_query: Query<(), With<GuardianDialogUI>,>,
+    dialog_query: Query<(), Or<(With<GuardianDialogUI>, With<ExitDialogUI>)>>,
     asset_server: Res<AssetServer>
 ) {
     if !dialog_query.is_empty() {
@@ -692,7 +693,7 @@ pub fn player_combo_input(
     mut combo_query: Query<(Entity, &mut PlayerCombo), With<Player>>,
     mut anim_query: Query<(&mut AnimationPlayer, &mut PlayerAnimState), With<PlayerAnimationTarget>>,
     gamepads: Query<&Gamepad>,
-    dialog_query: Query<(), With<GuardianDialogUI>>,
+    dialog_query: Query<(), Or<(With<GuardianDialogUI>, With<ExitDialogUI>)>>,
     mut commands: Commands,
     asset_server: Res<AssetServer>,
 ) {
@@ -1727,7 +1728,7 @@ fn player_slap_hit_enemy(
         player_entity,
         player_stats,
         player_element,
-        mut element_mastery,
+        mut _element_mastery,
         player_transform,
     )) = player_query.single_mut()
     else {
@@ -2263,7 +2264,7 @@ fn player_energy_hit_enemy(
     let Ok((
         player_stats,
         player_element,
-        mut element_mastery,
+        mut _element_mastery,
     )) = player_query.single_mut()
     else {
         return;
@@ -2645,7 +2646,7 @@ fn drain_player_in_quicksand(
     >,
     quicksand_query: Query<(&CollidingEntities, &GlobalTransform), With<Quicksand>>,
     mut drain_timer_query: Query<&mut QuicksandDrainTimer, With<Player>>,
-    mut hurt_timer_query: Query<&mut QuicksandHurtTimer, With<Player>>,
+    hurt_timer_query: Query<&mut QuicksandHurtTimer, With<Player>>,
     mut anim_query: Query<
         (&mut AnimationPlayer, &mut PlayerAnimState),
         With<PlayerAnimationTarget>,
@@ -2713,7 +2714,7 @@ fn drain_player_in_quicksand(
     );
 
     // ===== เล่น Animation Hurt + สั่นกล้อง + เสียง =====
-    let Ok((mut anim_player, mut anim_state)) = anim_query.single_mut() else {
+    let Ok((_anim_player, anim_state)) = anim_query.single_mut() else {
         return;
     };
 

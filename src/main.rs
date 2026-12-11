@@ -1,4 +1,4 @@
-use bevy::window::PresentMode;
+use bevy::window::{MonitorSelection, PresentMode, WindowMode};
 use bevy::prelude::*;
 use avian3d::prelude::*;
 
@@ -19,6 +19,8 @@ mod pause_menu;
 mod save_load;
 mod settings;
 mod musical;
+mod friends;
+mod exit_dialog;
 
 fn main() {
     App::new()
@@ -27,6 +29,7 @@ fn main() {
                 primary_window: Some(Window {
                     title: "Tekkk".into(),
                     present_mode: PresentMode::AutoVsync,
+                    //mode: WindowMode::BorderlessFullscreen(MonitorSelection::Primary),
                     ..default()
                 }),
                 ..default()
@@ -45,7 +48,9 @@ fn main() {
             pause_menu::PauseMenuPlugin,
             save_load::SaveLoadPlugin,
             settings::SettingsPlugin,
+            
         ))
+        .add_plugins(exit_dialog::ExitDialogPlugin)
         .add_systems(PreStartup, load_fonts)
         .run();
 }

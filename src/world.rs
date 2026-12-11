@@ -6,6 +6,7 @@ use crate::warp_portal::*;
 use crate::biomes::mtr_quicksand::*;
 use crate::npc::guardian::*;
 use crate::enemy::*;
+use crate::friends::*;
 
 pub struct WorldPlugin;
 
@@ -20,13 +21,17 @@ impl Plugin for WorldPlugin {
         .add_plugins(EnemyMuanimPlugin)
         .add_plugins(EnemyChokyPlugin)
         .add_plugins(MaterialPlugin::<QuicksandMaterial>::default())
+        
+        .add_plugins(MnoBassPlugin)
         //flaoting island
         .add_plugins(FiJaarPlugin)
-        //.add_plugins(FiJookPlugin)
-        //.add_plugins(FiJeekPlugin)
-        //.add_plugins(FiMqtqueenPlugin)
+        .add_plugins(FiJookPlugin)
+        .add_plugins(FiJeekPlugin)
+        .add_plugins(FiMqtQueenPlugin)
+        .add_plugins(OlayDrumPlugin)
         //lagoon
         .add_plugins(LgFrogzyPlugin)
+        .add_plugins(LgTadpolePlugin)
         //volcano
         .add_plugins(VnDadaPlugin)
         
@@ -38,6 +43,7 @@ impl Plugin for WorldPlugin {
         .add_systems(OnEnter(GameScene::Hub), (spawn_hub, setup_hub_light, spawn_warp_portal))
         .add_systems(Update, check_warp_to_desert.run_if(in_state(GameScene::Hub)))
         .add_systems(Update, check_warp_to_lagoon.run_if(in_state(GameScene::Hub)),)
+        .add_systems(Update, eater_egg_collision_system.run_if(in_state(GameScene::Hub)),)
         .add_systems(OnExit(GameScene::Hub), cleanup_current_scene)
 
         .add_systems(OnEnter(GameScene::LoadingDesert), spawn_loading_ui)

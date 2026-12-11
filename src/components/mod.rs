@@ -34,8 +34,5 @@ pub use jeek_cpn::*;
 pub mod mqtqueen_cpn;
 pub use mqtqueen_cpn::*;
 
-pub mod frogzy_cpn;
-pub use frogzy_cpn::*;
-
 pub mod dada_cpn;
 pub use dada_cpn::*;

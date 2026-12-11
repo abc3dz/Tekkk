@@ -1,7 +1,7 @@
 use bevy::prelude::*;
 
 #[derive(Resource)]
-pub struct EnemyMqtqueenAnimationGraph {
+pub struct EnemyMqtQueenAnimationGraph {
     pub graph: Handle<AnimationGraph>,
     pub idle: AnimationNodeIndex,
     pub chase: AnimationNodeIndex,
@@ -11,12 +11,12 @@ pub struct EnemyMqtqueenAnimationGraph {
 }
 
 #[derive(Component)]
-pub struct EnemyMqtqueenAnimationTarget {
+pub struct EnemyMqtQueenAnimationTarget {
     pub root: Entity,
 }
 
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
-pub enum EnemyMqtqueenAnimState {
+pub enum EnemyMqtQueenAnimState {
     Idle,
     Chase,
     Attack,
@@ -25,22 +25,26 @@ pub enum EnemyMqtqueenAnimState {
 }
 
 #[derive(Component)]
-pub struct MqtqueenPunchHitbox {
+pub struct MqtQueenPunchHitbox {
     pub owner: Entity,
     pub has_hit: bool,
     pub lifetime: Timer,
 }
 
 #[derive(Component)]
-pub struct MqtqueenAttackTimer(pub Timer);
+pub struct MqtQueenAttackTimer(pub Timer);
 
-#[derive(Resource)]
-pub struct MqtqueenRespawnTimer(pub Timer);
+#[derive(Resource, Default)]
+pub struct MqtQueenHasSpawned(pub bool);
 
 #[derive(Component)]
-pub struct MqtqueenPatrol {
-    pub direction: Vec3,
-    pub timer: Timer,
-    pub center: Vec3,
-    pub radius: f32,
-}
+pub struct MqtQueenHuntSoundPlayed;
+
+#[derive(Component)]
+pub struct MqtQueenDeathEffectSpawned;
+
+#[derive(Component)]
+pub struct MqtQueenTemporaryLifetime(pub Timer);
+
+#[derive(Component, Debug)]
+pub struct EnemyMqtQueen;

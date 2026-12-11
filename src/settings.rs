@@ -61,6 +61,7 @@ const RESOLUTIONS: &[(u32, u32)] = &[
 
 const DISPLAY_MODES: &[&str] = &[
     "Fullscreen",
+    "Borderless",
     "Windowed",
 ];
 
@@ -152,11 +153,12 @@ pub fn spawn_settings_screen(
             // DISPLAY MODE
             // ==========================================
 
-            // let display_mode_text = DISPLAY_MODES
-            //     .get(settings.pending_display_mode_index)
-            //     .copied()
-            //     .unwrap_or("Windowed");
-            let mode_key = match DISPLAY_MODES[settings.pending_display_mode_index] {
+            let display_mode = DISPLAY_MODES
+                .get(settings.pending_display_mode_index)
+                .copied()
+                .unwrap_or("Windowed");
+
+            let mode_key = match display_mode {
                 "Fullscreen" => "fullscreen",
                 "Borderless" => "borderless",
                 "Windowed" => "windowed",
@@ -615,9 +617,9 @@ fn apply_display_settings(
     let (width, height) = resolutions[resolution_index];
 
     let mode = match settings.current_display_mode_index {
-        0 => bevy::window::WindowMode::BorderlessFullscreen(
-            MonitorSelection::Current,
-        ),
+        0 => bevy::window::WindowMode::Fullscreen(MonitorSelection::Current, bevy::window::VideoModeSelection::Current,),
+        1 => bevy::window::WindowMode::BorderlessFullscreen(MonitorSelection::Current),
+        2 => bevy::window::WindowMode::Windowed,
         _ => bevy::window::WindowMode::Windowed,
     };
 
@@ -655,9 +657,9 @@ fn initialize_settings_from_window(
     }
 
     let display_mode_index = match window.mode {
-        bevy::window::WindowMode::Fullscreen(_, _) => 0,
-        bevy::window::WindowMode::BorderlessFullscreen(_) => 0,
-        bevy::window::WindowMode::Windowed => 1,
+        bevy::window::WindowMode::Fullscreen(..) => 0,
+        bevy::window::WindowMode::BorderlessFullscreen(..) => 1,
+        bevy::window::WindowMode::Windowed => 2,
     };
 
     settings.current_display_mode_index = display_mode_index;

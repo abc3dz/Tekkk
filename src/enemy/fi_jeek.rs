@@ -11,10 +11,6 @@ use crate::npc::practice_common::*;
 use crate::pause_menu::GameMode;
 use crate::player::*;
 
-// ถ้า jeek_cpn.rs ไม่ได้ถูก re-export ผ่าน crate::components::*
-// ให้เพิ่ม import นี้ หรือแก้ path ให้ตรงกับตำแหน่งไฟล์จริง
-// use crate::jeek_cpn::*;
-
 #[derive(Component, Debug)]
 pub struct EnemyJeek;
 

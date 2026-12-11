@@ -24,13 +24,7 @@ pub struct EnemyChokyPlugin;
 impl Plugin for EnemyChokyPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ChokyHasSpawned>()
-            .add_systems(
-                OnEnter(GameScene::Desert),
-                (
-                    setup_enemy_choky_animation_graph,
-                    reset_choky_spawn_once,
-                ),
-            )
+            .add_systems(OnEnter(GameScene::Desert),(setup_enemy_choky_animation_graph, reset_choky_spawn_once,))
             .add_systems(
                 Update,
                 (
@@ -44,6 +38,7 @@ impl Plugin for EnemyChokyPlugin {
                     choky_punch_hit_player,
                     despawn_choky_punch_hitbox,
                     despawn_choky_temporary,
+                    despawn_cage_on_choky_defeated,
                 )
                     .chain()
                     .run_if(in_state(GameScene::Desert).and(in_state(GameMode::Playing))),
@@ -531,8 +526,6 @@ fn update_enemy_choky_animation(
 fn update_choky_hurt_and_dead(
     mut commands: Commands,
     time: Res<Time>,
-    mut meshes: ResMut<Assets<Mesh>>,
-    mut materials: ResMut<Assets<StandardMaterial>>,
     mut choky_query: Query<
         (
             Entity,
@@ -545,7 +538,6 @@ fn update_choky_hurt_and_dead(
         ),
         With<EnemyChoky>,
     >,
-    player_query: Query<&GlobalTransform, With<Player>>,
     warp_query: Query<(), With<WarpToFloatingIsland>>,
 ) {
     for (
@@ -555,7 +547,7 @@ fn update_choky_hurt_and_dead(
         mut state_timer,
         mut velocity,
         death_effect_spawned,
-        mut critical_knockback,
+        critical_knockback,
     ) in &mut choky_query
     {
          state_timer.0.tick(time.delta());
@@ -615,105 +607,6 @@ fn update_choky_hurt_and_dead(
             commands
                 .entity(choky_entity)
                 .insert(ChokyDeathEffectSpawned);
-
-            // ---------------------------------------------------------
-            // 1) Cylinder mesh สีจาง ๆ ก่อนสร้างวาร์ป
-            // ---------------------------------------------------------
-            // let cylinder_material = materials.add(StandardMaterial {
-            //     base_color: Color::srgba(0.65, 0.9, 1.0, 0.44),
-            //     alpha_mode: AlphaMode::Blend,
-            //     unlit: true,
-            //     ..default()
-            // });
-
-            // commands.spawn((
-            //     Name::new("Choky Warp Cylinder"),
-            //     Mesh3d(meshes.add(Cylinder::new(2.0, 1.0))),
-            //     MeshMaterial3d::<StandardMaterial>(cylinder_material),
-            //     Transform::from_xyz(
-            //         CHOKY_WARP_POSITION.x,
-            //         0.05,
-            //         CHOKY_WARP_POSITION.z,
-            //     ),
-            //     DespawnOnExit(GameScene::Desert),
-            // ));
-
-            // ---------------------------------------------------------
-            // 2) ลูกศรจากผู้เล่น ชี้ไปที่แท่นวาร์ป
-            // ---------------------------------------------------------
-            // if let Some(player_transform) = player_query.iter().next() {
-            //     // จุดเริ่มของลูกศร: เหนือหัวผู้เล่นเล็กน้อย
-            //     let start = player_transform.translation() + Vec3::Y * 1.2;
-
-            //     // เป้าหมายคือแท่นวาร์ป
-            //     let target = CHOKY_WARP_POSITION;
-
-            //     let mut direction = target - start;
-
-            //     if direction.length_squared() > 0.0001 {
-            //         direction = direction.normalize();
-
-            //         // ลูกศรถูกสร้างให้ชี้ตามแกน +Y
-            //         // จึงหมุนจาก Vec3::Y ไปยังทิศทางเป้าหมาย
-            //         let rotation = if direction.dot(Vec3::Y) < -0.9999 {
-            //             Quat::from_rotation_x(std::f32::consts::PI)
-            //         } else {
-            //             Quat::from_rotation_arc(Vec3::Y, direction)
-            //         };
-
-            //         let arrow_material = materials.add(StandardMaterial {
-            //             base_color: Color::srgba(1.0, 0.0, 0.0, 0.95),
-            //             alpha_mode: AlphaMode::Blend,
-            //             unlit: true,
-            //             ..default()
-            //         });
-
-            //         // ท่อยาว 1.5 เมตร => half_height = 0.75
-            //         let shaft_mesh = meshes.add(Cylinder::new(0.05, 0.75));
-
-            //         // หัวลูกศร ใช้ Cone แทนรูปทรงสามเหลี่ยม/หัวศร
-            //         let head_mesh = meshes.add(Cone::new(0.18, 0.35));
-
-            //         commands
-            //             .spawn((
-            //                 Name::new("Choky Warp Arrow"),
-            //                 ChokyTemporaryLifetime(Timer::from_seconds(
-            //                     5.0,
-            //                     TimerMode::Once,
-            //                 )),
-            //                 DespawnOnExit(GameScene::Desert),
-            //                 Transform::from_translation(start).with_rotation(rotation),
-            //             ))
-            //             .with_children(|parent| {
-            //                 // ตัวท่อ
-            //                 parent.spawn((
-            //                     Name::new("Arrow Shaft"),
-            //                     Mesh3d(shaft_mesh),
-            //                     MeshMaterial3d::<StandardMaterial>(arrow_material.clone()),
-            //                     Transform::from_xyz(0.0, 0.75, 0.0),
-            //                 ));
-
-            //                 // หัวลูกศร
-            //                 parent.spawn((
-            //                     Name::new("Arrow Head"),
-            //                     Mesh3d(head_mesh),
-            //                     MeshMaterial3d::<StandardMaterial>(arrow_material),
-            //                     Transform::from_xyz(-1.0, 1.5 + 0.175, 0.0),
-            //                 ));
-            //             });
-            //     }
-            // }
-
-            // // ---------------------------------------------------------
-            // // สร้างวาร์ป หลังสั่งสร้าง cylinder และลูกศร
-            // // ---------------------------------------------------------
-            // commands.spawn((
-            //     CurrentScene,
-            //     WarpToFloatingIsland,
-            //     Collider::cuboid(2.0, 2.0, 1.0),
-            //     Transform::from_translation(CHOKY_WARP_POSITION),
-            //     DespawnOnExit(GameScene::Desert),
-            // ));
         }
 
         if !state_timer.0.is_finished() {
@@ -964,5 +857,24 @@ fn despawn_choky_punch_hitbox(
         if hitbox.lifetime.is_finished() {
             commands.entity(entity).despawn();
         }
+    }
+}
+
+fn despawn_cage_on_choky_defeated(
+    mut commands: Commands,
+    choky_query: Query<&EnemyState, With<EnemyChoky>>,
+    cage_query: Query<Entity, With<Cage>>,
+) {
+    // ยังไม่มี Choky เข้าสถานะ Dead -> ยังไม่ต้องทำอะไร
+    let choky_dead = choky_query
+        .iter()
+        .any(|state| matches!(*state, EnemyState::Dead));
+    if !choky_dead {
+        return;
+    }
+
+    // Choky ตายแล้ว -> สลายกรงทิ้ง
+    for cage_entity in &cage_query {
+        commands.entity(cage_entity).despawn();
     }
 }

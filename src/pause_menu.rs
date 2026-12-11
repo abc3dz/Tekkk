@@ -96,11 +96,9 @@ fn toggle_pause(
         return;
     }
 
-    // ถ้าอยู่ในโหมด Playing และ Guardian dialog เปิดอยู่
-    // หรือเพิ่งกด ESC เพื่อปิด Guardian dialog ในเฟรมนี้
-    // ให้บล็อกการเปิด Pause Menu
     if *state.get() == GameMode::Playing
-        && (guardian_dialog_open.0 || guardian_esc_consumed.0)
+        && (guardian_dialog_open.0
+            || guardian_esc_consumed.0)
     {
         return;
     }

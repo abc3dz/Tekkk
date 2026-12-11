@@ -59,3 +59,9 @@ pub struct CriticalKnockback {
     pub timer: Timer,
     pub ground_y: f32,
 }
+
+#[derive(Component)]
+pub struct Cage;
+
+#[derive(Component)]
+pub struct CageDissolve(pub Timer);

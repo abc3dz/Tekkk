@@ -64,3 +64,9 @@ pub struct FloatingWarpParticle {
     pub speed: f32,
     pub amplitude: f32,
 }
+
+#[derive(Component)]
+pub struct EaterEgg;
+
+#[derive(Component)]
+pub struct Boat;

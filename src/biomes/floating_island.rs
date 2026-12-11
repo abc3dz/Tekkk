@@ -141,10 +141,10 @@ pub fn spawn_floating_island(
         Transform::from_xyz(6.3, 1.0,-17.0),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
-    //Local Warp Gates
+    //Local Warp Arrow
     commands.spawn((
         LocalWarpGate {
-            destination: Vec3::new(15.7, 22.7, -31.7),
+            destination: Vec3::new(8.7, 24.00, -13.1),
             radius: 1.5,
         },
         Sensor,
@@ -217,7 +217,7 @@ pub fn spawn_floating_island(
     //door2 up to 3
     commands.spawn((
         LocalWarpGate {
-            destination: Vec3::new(41.0, 36.0, -38.0),
+            destination: Vec3::new(41.0, 36.0, -23.12),
             radius: 1.5,
         },
         Sensor,
@@ -246,7 +246,7 @@ pub fn spawn_floating_island(
     //door2 down to 1
     commands.spawn((
         LocalWarpGate {
-            destination: Vec3::new(6.3, 1.0,-14.0),
+            destination: Vec3::new(0.0, 2.0, 0.0),
             radius: 1.5,
         },
         Sensor,
@@ -336,6 +336,13 @@ pub fn spawn_floating_island(
         Transform::from_xyz(33.2, 34.4,-22.59),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
+    //rock 3/2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(0.4, 0.5, 0.5),
+        Transform::from_xyz(46.55, 34.4,-16.29),
+        DespawnOnExit(GameScene::FloatingIsland),
+    ));
     //three 3/1
     commands.spawn((
         RigidBody::Static,
@@ -347,7 +354,7 @@ pub fn spawn_floating_island(
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(0.3, 4.1, 0.3),
-        Transform::from_xyz(40.4, 35.23,-14.59),
+        Transform::from_xyz(40.2, 35.23,-14.8),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
 
@@ -361,7 +368,7 @@ pub fn spawn_floating_island(
     //door3 warp down to 2
     commands.spawn((
         LocalWarpGate {
-            destination: Vec3::new(15.7, 22.7, -31.7),
+            destination: Vec3::new(8.7, 23.7, -13.0),
             radius: 1.5,
         },
         Sensor,
@@ -401,32 +408,13 @@ pub fn spawn_floating_island(
         Transform::from_xyz(68.0, 34.4, -20.62),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
-    //pillar4/1
+    //cage
+    //spawn_cage(&mut commands, &asset_server, Transform::from_xyz(65.5, 34.4, -24.0), GameScene::FloatingIsland);
+    //stand warp 4
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(0.8, 8.0, 0.8),
-        Transform::from_xyz(64.7, 34.4,-23.96),
-        DespawnOnExit(GameScene::FloatingIsland),
-    ));
-    //pillar4/2
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(0.8, 8.0, 0.8),
-        Transform::from_xyz(64.7, 34.4,-17.12),
-        DespawnOnExit(GameScene::FloatingIsland),
-    ));
-    //pillar4/3
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(0.8, 8.0, 0.8),
-        Transform::from_xyz(70.1, 34.4,-23.96),
-        DespawnOnExit(GameScene::FloatingIsland),
-    ));
-    //pillar4/4
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(0.8, 8.0, 0.8),
-        Transform::from_xyz(70.1, 34.4,-17.12),
+        Collider::cuboid(3.0, 0.2, 4.0),
+        Transform::from_xyz(70.6, 34.4,-20.46),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
     //warp to lagoon
@@ -436,11 +424,11 @@ pub fn spawn_floating_island(
         Sensor,
         Collider::cuboid(2.0, 2.0, 1.0),
         //Transform::from_xyz(5.0, 1.0, 0.6),
-        Transform::from_xyz(67.5, 35.4, -20.62),
+        Transform::from_xyz(70.6, 34.4,-20.46),
         DespawnOnExit(GameScene::FloatingIsland),
     ));
     //warp to lagoon particles
-    let lagoon_warp_center = Vec3::new(67.5, 34.4, -20.62);
+    let lagoon_warp_center = Vec3::new(70.6, 34.4,-20.46);
     let particle_material2 = materials.add(StandardMaterial {
         base_color: Color::srgba(0.24, 0.40, 0.26, 0.90),
         
@@ -507,7 +495,7 @@ pub fn check_warp_to_floating_island(
     let Ok(player_tf) = player_query.single() else { return };
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
-        if distance < 0.5 {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingFloatingIsland);
         }
     }
@@ -521,7 +509,7 @@ pub fn check_warp_to_desert_from_floating(
     let Ok(player_tf) = player_query.single() else { return };
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
-        if distance < 0.5 {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingDesert);
         }
     }

@@ -10,6 +10,7 @@ use crate::npc::practice_common::*;
 use crate::player::*;
 use crate::camera::*;
 use crate::pause_menu::GameMode;
+use super::lg_frogzy_cpn::*;
 
 #[derive(Component, Debug)]
 pub struct EnemyFrogzy;
@@ -68,7 +69,7 @@ fn spawn_enemy_frogzy(
     let random_angle = rand::random::<f32>() * std::f32::consts::TAU;
     let initial_dir = Vec3::new(random_angle.cos(), 0.0, random_angle.sin()).normalize();
 
-    const FROGZY_BODY_Y: f32 = 1.0;
+    const FROGZY_BODY_Y: f32 = 0.8;
 
     let base_stats = BaseStats::FROGZY;
 
@@ -547,7 +548,7 @@ fn update_frogzy_hurt_and_dead(
         mut enemy_state,
         state_timer,
         mut velocity,
-        mut critical_knockback,
+        critical_knockback,
     ) in &mut frogzy_query
     {
         // ถ้ากำลัง Hurt/Dead แต่ไม่มี timer ให้สร้าง timer ใหม่

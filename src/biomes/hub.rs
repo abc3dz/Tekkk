@@ -5,6 +5,7 @@ use avian3d::prelude::*;
 use crate::components::*;
 use crate::cel_shader::*;
 use crate::musical::*;
+use crate::exit_dialog::ExitGameZone;
 
 pub fn spawn_hub(
     mut commands: Commands,
@@ -14,7 +15,6 @@ pub fn spawn_hub(
         SceneRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("maps/EvrmHub.glb"))),
         ApplyToonMaterial,
         CurrentScene,
-
     ));
     //ground
     commands.spawn((
@@ -263,7 +263,25 @@ pub fn spawn_hub(
         CurrentScene,
         Sensor,
         Collider::cuboid(2.0, 2.0, 1.0),
-        Transform::from_xyz(14.0, 1.0, -15.0),
+        Transform::from_xyz(14.0, 2.2, -15.0),
+        DespawnOnExit(GameScene::Hub),
+    ));
+    // eater egg
+    commands.spawn((
+        EaterEgg,
+        Sensor,
+        Collider::cuboid(2.0, 2.0, 2.0),
+        CollidingEntities::default(),
+        Transform::from_xyz(-14.35, 2.2, -14.8),
+        DespawnOnExit(GameScene::Hub),
+    ));
+    // Exit game zone
+    commands.spawn((
+        ExitGameZone,
+        Sensor,
+        Collider::cuboid(12.0, 2.0, 2.0),
+        CollidingEntities::default(),
+        Transform::from_xyz(-0.156, 0.830, 18.570),
         DespawnOnExit(GameScene::Hub),
     ));
     //sound
@@ -281,7 +299,7 @@ pub fn spawn_hub(
             right: Val::Px(12.0),
             ..default()
         },
-        Text::new("Tekkk V.0.0.2"),
+        Text::new("Tekkk V.0.0.4"),
         TextFont {
             font_size: 24.0,
             ..default()
@@ -315,4 +333,34 @@ pub fn setup_hub_light(mut commands: Commands) {
         )),
         CurrentScene,
     ));
+}
+
+pub fn eater_egg_collision_system(
+    // สมมติว่าคุณมี component ชื่อ Player แปะไว้ที่ entity ของผู้เล่น
+    // ถ้าใช้ชื่ออื่น หรือใช้ Tag อื่นๆ ก็เปลี่ยน With<Player> ได้นะครับ
+    player_query: Query<Entity, With<Player>>, 
+    egg_query: Query<(Entity, &CollidingEntities), With<EaterEgg>>,
+    mut mastery_query: Query<&mut ElementMastery>,
+    mut commands: Commands,
+) {
+    // ดึง Entity ของผู้เล่นมา
+    let Ok(player_entity) = player_query.single() else {
+        return;
+    };
+
+    // วนเช็คไข่ทุกฟอง (เผื่ออนาคตมีหลายฟอง)
+    for (egg_entity, colliding_entities) in egg_query.iter() {
+        // ถ้าผู้เล่นอยู่ในลิสต์ Entity ที่กำลังชนกับไข่ฟองนี้
+        if colliding_entities.contains(&player_entity) {
+            if let Ok(mut mastery) = mastery_query.get_mut(player_entity) {
+                // ปั๊ม Wind EXP รวดเดียว 1200!
+                mastery.wind.exp += 1200;
+                
+                // สั่ง despawn ไข่ทิ้งเพื่อไม่ให้บวกค่าซ้ำทุกเฟรม
+                // (ไข่จะกลับมาเกิดใหม่ตอนเข้าฉาก Hub ครั้งถัดไป เพราะ DespawnOnExit ทำงานตอนออกฉาก)
+                commands.entity(egg_entity).despawn();
+            }
+            break; // ชนแล้ว จัดการเสร็จแล้ว จบการทำงานรอบนี้ได้เลย
+        }
+    }
 }
