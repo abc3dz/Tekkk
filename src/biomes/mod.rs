@@ -6,12 +6,14 @@ pub use desert::*;
 pub mod mtr_quicksand;
 pub use mtr_quicksand::*;
 pub mod cage;
-//pub use cage::*;
-pub mod boat;
 
 pub mod floating_island;
 pub use floating_island::*;
+
 pub mod lagoon;
 pub use lagoon::*;
+pub mod boat;
+pub mod lagoon_lotus_leaf;
+
 pub mod volcano;
 pub use volcano::*;

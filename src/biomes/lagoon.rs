@@ -2,18 +2,9 @@ use crate::cel_shader::*;
 use crate::components::*;
 use avian3d::prelude::*;
 use bevy::prelude::*;
-//use std::f32::consts::TAU;
+
 use super::boat::*;
-
-const WARP_DISTANCE: f32 = 1.0;
-
-#[allow(dead_code)]
-pub const STEP: f32 = 11.2;
-
-const WATER_SIZE: f32 = 26.0;
-
-const WALKWAY_WIDTH: f32 = 3.0;
-const WALKWAY_HALF_SPAN: f32 = WATER_SIZE / 2.0 + WALKWAY_WIDTH / 2.0;
+use super::lagoon_lotus_leaf::*;
 
 // ตรวจว่าผู้เล่นเดินเข้าใกล้ประตูไป Lagoon หรือยัง
 pub fn check_warp_to_lagoon(
@@ -24,11 +15,9 @@ pub fn check_warp_to_lagoon(
     let Ok(player_tf) = player_query.single() else {
         return;
     };
-
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
-
-        if distance < WARP_DISTANCE {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingLagoon);
         }
     }
@@ -39,20 +28,13 @@ pub fn go_to_lagoon(
     mut next_state: ResMut<NextState<GameScene>>,
     mut scene_spawn: ResMut<SceneSpawnPoint>,
 ) {
-    // ให้ผู้เล่นเกิดบนทางเดินไม้ด้านทิศ +z
-    scene_spawn.position = Some(Vec3::new(0.0, 2.0, WALKWAY_HALF_SPAN));
+    scene_spawn.position = Some(Vec3::new(0.0, 2.0, 0.0));
     next_state.set(GameScene::Lagoon);
-
     println!("Entering Lagoon");
 }
 
 // Spawn ฉาก Lagoon
-pub fn spawn_lagoon(
-    mut commands: Commands,
-    asset_server: Res<AssetServer>,
-    //mut meshes: ResMut<Assets<Mesh>>,
-    //mut materials: ResMut<Assets<StandardMaterial>>,
-) {
+pub fn spawn_lagoon(mut commands: Commands, asset_server: Res<AssetServer>) {
     commands.spawn((
         SceneRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("maps/EvrmLagoon.glb"))),
         ApplyToonMaterial,
@@ -62,64 +44,91 @@ pub fn spawn_lagoon(
     //ground1
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(190.0, 0.1, 55.0),
+        Collider::cuboid(190.0, 0.1, 22.0),
         Transform::from_xyz(0.0, 0.0, 0.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
     //ground slope
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(190.0, 0.05, 12.0),
-        Transform::from_xyz(0.0, -0.95, -32.0)
-            .with_rotation(Quat::from_rotation_x(-190.0_f32.to_radians())),
+        Collider::cuboid(190.0, 0.1, 5.0),
+        Transform::from_xyz(0.0, -0.5, -12.7)
+            .with_rotation(Quat::from_rotation_x(-192.0_f32.to_radians())),
         DespawnOnExit(GameScene::Lagoon),
     ));
     //ground lake
     commands.spawn((
         RigidBody::Static,
-        Collider::cuboid(200.0, 0.1, 500.0),
-        Transform::from_xyz(0.0, -2.0, 0.0),
+        Collider::cuboid(200.0, 0.1, 200.0),
+        Transform::from_xyz(0.0, -2.5, -20.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
     //wooden bridge
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(1.9, 0.1, 7.03),
-        Transform::from_xyz(-0.05, -0.8, -35.45),
-        DespawnOnExit(GameScene::Lagoon),
-    ));
-    //boat
-    commands.spawn((
-        RigidBody::Static,
-        Collider::cuboid(1.2, 0.1, 3.05),
-        Transform::from_xyz(4.22, -0.8, -34.71),
+        Transform::from_xyz(-0.05, -1.5, -20.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
     //hut base
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(4.45, 0.1, 5.55),
-        Transform::from_xyz(-7.42, 2.4, -22.85),
+        Transform::from_xyz(-7.42, 0.3, -20.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
     spawn_boat(
         &mut commands,
         &asset_server,
-        Transform::from_xyz(65.04, 5.5, -87.0),
+        Transform::from_xyz(65.04, 5.3, -87.5),
         GameScene::Lagoon,
     );
-    //ground island left
+    spawn_lotus_leaf(
+        &mut commands,
+        &asset_server,
+        Transform::from_xyz(3.0, 5.3, -25.0),
+        GameScene::Lagoon,
+    );
+    //ground island left 1
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(9.0, 8.2, 10.0),
         Transform::from_xyz(72.8, 0.0, -91.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
-    //ground island left test
+    //ground island left rock1
     commands.spawn((
         RigidBody::Static,
         Collider::cuboid(2.0, 0.1, 2.0),
         Transform::from_xyz(67.0, 1.5, -92.58),
+        DespawnOnExit(GameScene::Lagoon),
+    ));
+    //ground island left rock2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(2.0, 0.1, 2.0),
+        Transform::from_xyz(74.8, 7.0, -101.0),
+        DespawnOnExit(GameScene::Lagoon),
+    ));
+    //ground island left rock2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(2.0, 0.1, 2.0),
+        Transform::from_xyz(74.8, 9.5, -104.0),
+        DespawnOnExit(GameScene::Lagoon),
+    ));
+    //ground island left 2
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(8.0, 10.0, 8.0),
+        Transform::from_xyz(72.8, 0.0, -107.0),
+        DespawnOnExit(GameScene::Lagoon),
+    ));
+    //Wall scene down
+    commands.spawn((
+        RigidBody::Static,
+        Collider::cuboid(190.0, 10.0, 0.1),
+        Transform::from_xyz(0.0, 0.0, 7.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
 }
@@ -177,7 +186,7 @@ pub fn check_warp_back_to_floating_island(
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
 
-        if distance < WARP_DISTANCE {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingFloatingIsland);
         }
     }

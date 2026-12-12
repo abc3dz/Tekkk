@@ -28,7 +28,10 @@ pub fn spawn_boat(
         .with_children(|boat| {
             // โมเดลเรือ อยู่ที่ origin ของเรือ
             boat.spawn((
-                SceneRoot(asset_server.load(GltfAssetLabel::Scene(0).from_asset("maps/Boat.glb"))),
+                SceneRoot(
+                    asset_server
+                        .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/Boat.glb")),
+                ),
                 ApplyToonMaterial,
                 Transform::default(),
             ));
@@ -43,28 +46,3 @@ pub fn spawn_boat(
         })
         .id()
 }
-
-// pub fn despawn_boats(commands: &mut Commands, boats: &Query<Entity, With<Boat>>) {
-//     for e in boats.iter() {
-//         commands.entity(e).despawn();
-//     }
-// }
-
-// ระบบ spawn เรือของ Lagoon — เกิดเฉพาะตอน Mno ยังอยู่ในเรือ/กรง?
-// ถ้าความหมายเปลี่ยน เช่น "ช่วยแล้วเรือหายไป" ก็ปรับเงื่อนไขได้เลย
-// pub fn spawn_lagoon_boat(
-//     mut commands: Commands,
-//     asset_server: Res<AssetServer>,
-//     //home: Res<MnoHome>,
-// ) {
-//     //     if *home != MnoHome::Lagoon {
-//     //         return;
-//     //     }
-//
-//     spawn_boat(
-//         &mut commands,
-//         &asset_server,
-//         Transform::from_xyz(-20.1, 0.0, -50.0),
-//         GameScene::Lagoon,
-//     );
-// }
