@@ -50,7 +50,7 @@ pub fn update_enemy_health_bars(
     mut bar_query: Query<(Entity, &EnemyHealthBar, &Children, &mut Node), (With<EnemyHealthBar>, Without<EnemyHealthBarFill>)>,
     mut fill_query: Query<&mut Node, (With<EnemyHealthBarFill>, Without<EnemyHealthBar>)>,
 ) {
-    let Ok((camera, camera_transform)) = camera_query.single()
+    let Some((camera, camera_transform)) = camera_query.iter().find(|(cam, _)| cam.is_active)
     else { return };
 
     let Ok(player_transform) = player_query.single()

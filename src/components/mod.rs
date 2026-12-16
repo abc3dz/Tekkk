@@ -21,6 +21,8 @@ pub use combat_cpn::*;
 
 pub mod scene_cpn;
 pub use scene_cpn::*;
+pub mod scene_background;
+pub use scene_background::*;
 
 pub mod ui_cpn;
 pub use ui_cpn::*;

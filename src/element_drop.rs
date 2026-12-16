@@ -371,7 +371,7 @@ pub fn animate_element_drop_icons(
 
     camera_query:
         Query<
-            &GlobalTransform,
+            (&Camera, &GlobalTransform),
             With<Camera3d>,
         >,
 
@@ -384,8 +384,8 @@ pub fn animate_element_drop_icons(
             ),
         >,
 ) {
-    let Ok(camera_transform) =
-        camera_query.single()
+    let Some((_, camera_transform)) =
+        camera_query.iter().find(|(cam, _)| cam.is_active)
     else {
         return;
     };

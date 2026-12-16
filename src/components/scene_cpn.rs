@@ -70,3 +70,8 @@ pub struct EaterEgg;
 
 #[derive(Component)]
 pub struct Boat;
+
+#[derive(Component)]
+pub struct MysticBackground;
+#[derive(Component)]
+pub struct BackgroundCamera;
