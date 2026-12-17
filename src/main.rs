@@ -1,26 +1,27 @@
-use bevy::window::{MonitorSelection, PresentMode, WindowMode};
-use bevy::prelude::*;
 use avian3d::prelude::*;
+use bevy::prelude::*;
+use bevy::window::{MonitorSelection, PresentMode, WindowMode};
 
-mod player;
 mod camera;
-mod world;
 mod components;
+mod player;
+mod world;
 use crate::components::*;
 //mod fps;
 mod biomes;
-mod npc;
+mod cel_shader;
 mod element_drop;
 mod element_ui;
 mod enemy;
-mod warp_portal;
-mod cel_shader;
+mod exit_dialog;
+mod friends;
+mod musical;
+mod npc;
 mod pause_menu;
 mod save_load;
+mod scene_background;
 mod settings;
-mod musical;
-mod friends;
-mod exit_dialog;
+mod warp_portal;
 
 fn main() {
     App::new()
@@ -35,7 +36,7 @@ fn main() {
                 ..default()
             }),
             PhysicsPlugins::default(),
-            PhysicsDebugPlugin,
+            //PhysicsDebugPlugin,
             cel_shader::CelShaderPlugin,
         ))
         .add_plugins((
@@ -48,8 +49,8 @@ fn main() {
             pause_menu::PauseMenuPlugin,
             save_load::SaveLoadPlugin,
             settings::SettingsPlugin,
-            
         ))
+        .add_plugins(scene_background::SceneBackgroundPlugin)
         .add_plugins(exit_dialog::ExitDialogPlugin)
         .add_systems(PreStartup, load_fonts)
         .run();
