@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 
-use crate::components::{MusicAudio, GameFonts, Localization, Language};
+use crate::components::{GameFonts, Language, Localization, MusicAudio};
 use crate::pause_menu::{GameMode, PauseMenuScreen, PauseMenuState};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -53,31 +53,18 @@ pub struct SettingsUI;
 struct SettingsButton(SettingsItem);
 
 // VALUES
-const RESOLUTIONS: &[(u32, u32)] = &[
-    (1280, 720),
-    (1600, 900),
-    (1920, 1080),
-];
+const RESOLUTIONS: &[(u32, u32)] = &[(1280, 720), (1600, 900), (1920, 1080)];
 
-const DISPLAY_MODES: &[&str] = &[
-    "Fullscreen",
-    "Borderless",
-    "Windowed",
-];
+const DISPLAY_MODES: &[&str] = &["Fullscreen", "Borderless", "Windowed"];
 
 // PLUGIN
 pub struct SettingsPlugin;
 
 impl Plugin for SettingsPlugin {
-    fn build(&self, app: &mut App) { app
-            .init_resource::<SettingsState>()
+    fn build(&self, app: &mut App) {
+        app.init_resource::<SettingsState>()
             .init_resource::<SettingsApplyRequest>()
-
-            .add_systems(
-                Startup,
-                initialize_settings_from_window,
-            )
-
+            .add_systems(Startup, initialize_settings_from_window)
             .add_systems(
                 Update,
                 (
@@ -88,14 +75,7 @@ impl Plugin for SettingsPlugin {
                     .after(crate::pause_menu::pause_menu_input)
                     .run_if(in_state(GameMode::Paused)),
             )
-
-            .add_systems(
-                Update,
-                (
-                    apply_master_volume,
-                    apply_display_settings,
-                ),
-            );
+            .add_systems(Update, (apply_master_volume, apply_display_settings));
     }
 }
 
@@ -126,7 +106,7 @@ pub fn spawn_settings_screen(
             // ==========================================
 
             menu.spawn((
-                Text::new(loc.get("settings_title")), 
+                Text::new(loc.get("settings_title")),
                 TextFont {
                     font: fonts.abc3dz.clone(),
                     font_size: 42.0,
@@ -190,7 +170,6 @@ pub fn spawn_settings_screen(
             let lang_str = match loc.current {
                 Language::English => loc.get("lang_en"),
                 Language::Thai => loc.get("lang_th"),
-                Language::NorthernThai => loc.get("lang_nth"),
             };
             spawn_settings_button(
                 menu,
@@ -321,9 +300,7 @@ fn settings_input(
             .any(|g| g.just_pressed(GamepadButton::South));
 
     let cancel = keyboard.just_pressed(KeyCode::Escape)
-        || gamepads
-            .iter()
-            .any(|g| g.just_pressed(GamepadButton::East));
+        || gamepads.iter().any(|g| g.just_pressed(GamepadButton::East));
 
     // ==========================================
     // UP
@@ -377,20 +354,20 @@ fn settings_input(
                 ));
             }
 
-            if right && settings.pending_resolution_index < RESOLUTIONS.len() - 1{
+            if right && settings.pending_resolution_index < RESOLUTIONS.len() - 1 {
                 settings.pending_resolution_index += 1;
                 commands.spawn((
                     AudioPlayer::new(asset_server.load("sounds/setting/resolution.ogg")),
                     PlaybackSettings::ONCE.with_speed(0.8),
                 ));
             }
-            
         }
 
         SettingsItem::DisplayMode => {
             if left {
                 settings.pending_display_mode_index =
-                    (settings.pending_display_mode_index + DISPLAY_MODES.len() - 1) % DISPLAY_MODES.len();
+                    (settings.pending_display_mode_index + DISPLAY_MODES.len() - 1)
+                        % DISPLAY_MODES.len();
 
                 commands.spawn((
                     AudioPlayer::new(asset_server.load("sounds/setting/resolution.ogg")),
@@ -425,21 +402,15 @@ fn settings_input(
                     PlaybackSettings::ONCE.with_speed(0.8),
                 ));
             }
-            
         }
         SettingsItem::Language => {
             if left || right {
-                loc.current = match loc.current {
-                    Language::English => Language::Thai,
-                    Language::Thai => Language::NorthernThai,
-                    Language::NorthernThai => Language::English,
-                };
+                loc.current = loc.current.next();
                 commands.spawn((
-                AudioPlayer::new(asset_server.load("sounds/setting/change_lang.ogg")),
-                PlaybackSettings::ONCE.with_speed(0.8),
-            ));
+                    AudioPlayer::new(asset_server.load("sounds/setting/change_lang.ogg")),
+                    PlaybackSettings::ONCE.with_speed(0.8),
+                ));
             }
-            
         }
         _ => {}
     }
@@ -470,11 +441,7 @@ fn settings_input(
             }
 
             SettingsItem::Language => {
-                loc.current = match loc.current {
-                    Language::English => Language::Thai,
-                    Language::Thai => Language::NorthernThai,
-                    Language::NorthernThai => Language::English,
-                };
+                loc.current = loc.current.next();
             }
             _ => {}
         }
@@ -486,7 +453,7 @@ fn settings_input(
 
     if cancel {
         pause_state.screen = PauseMenuScreen::Main;
-        settings.selected = SettingsItem::Resolution; 
+        settings.selected = SettingsItem::Resolution;
     }
 }
 
@@ -510,35 +477,38 @@ fn settings_button_system(
                 settings.selected = button.0;
             }
 
-            Interaction::Pressed => {
-                match button.0 { 
-                    SettingsItem::Resolution => { settings.pending_resolution_index = (settings.pending_resolution_index + 1) % RESOLUTIONS.len();}
-                    SettingsItem::DisplayMode => { settings.pending_display_mode_index = (settings.pending_display_mode_index + 1) % DISPLAY_MODES.len();}
-                    SettingsItem::MasterVolume => { settings.pending_master_volume = (settings.pending_master_volume + 0.05).min(1.0); }
-                    SettingsItem::Language => {
-                        loc.current = match loc.current {
-                            Language::English => Language::Thai,
-                            Language::Thai => Language::NorthernThai,
-                            Language::NorthernThai => Language::English,
-                        };
-                    }
-
-                    SettingsItem::Apply => {
-                        settings.current_resolution_index = settings.pending_resolution_index;
-                        settings.current_display_mode_index = settings.pending_display_mode_index;
-                        settings.current_master_volume = settings.pending_master_volume;
-                        apply_request.0 = true;
-                    }
-
-                    SettingsItem::Back => {
-                        settings.pending_resolution_index = settings.current_resolution_index;
-                        settings.pending_display_mode_index = settings.current_display_mode_index;
-                        settings.pending_master_volume = settings.current_master_volume;
-                        settings.selected = SettingsItem::Resolution;
-                        pause_state.screen = PauseMenuScreen::Main;
-                    }
+            Interaction::Pressed => match button.0 {
+                SettingsItem::Resolution => {
+                    settings.pending_resolution_index =
+                        (settings.pending_resolution_index + 1) % RESOLUTIONS.len();
                 }
-            }
+                SettingsItem::DisplayMode => {
+                    settings.pending_display_mode_index =
+                        (settings.pending_display_mode_index + 1) % DISPLAY_MODES.len();
+                }
+                SettingsItem::MasterVolume => {
+                    settings.pending_master_volume =
+                        (settings.pending_master_volume + 0.05).min(1.0);
+                }
+                SettingsItem::Language => {
+                    loc.current = loc.current.next();
+                }
+
+                SettingsItem::Apply => {
+                    settings.current_resolution_index = settings.pending_resolution_index;
+                    settings.current_display_mode_index = settings.pending_display_mode_index;
+                    settings.current_master_volume = settings.pending_master_volume;
+                    apply_request.0 = true;
+                }
+
+                SettingsItem::Back => {
+                    settings.pending_resolution_index = settings.current_resolution_index;
+                    settings.pending_display_mode_index = settings.current_display_mode_index;
+                    settings.pending_master_volume = settings.current_master_volume;
+                    settings.selected = SettingsItem::Resolution;
+                    pause_state.screen = PauseMenuScreen::Main;
+                }
+            },
 
             Interaction::None => {}
         }
@@ -588,11 +558,7 @@ fn apply_master_volume(
     }
 
     for mut sink in &mut music_query {
-        sink.set_volume(
-            bevy::audio::Volume::Linear(
-                settings.current_master_volume
-            )
-        );
+        sink.set_volume(bevy::audio::Volume::Linear(settings.current_master_volume));
     }
 }
 fn apply_display_settings(
@@ -604,20 +570,17 @@ fn apply_display_settings(
         return;
     }
 
-    let resolutions = [
-        (1280.0, 720.0),
-        (1600.0, 900.0),
-        (1920.0, 1080.0),
-    ];
+    let resolutions = [(1280.0, 720.0), (1600.0, 900.0), (1920.0, 1080.0)];
 
-    let resolution_index = settings
-        .current_resolution_index
-        .min(resolutions.len() - 1);
+    let resolution_index = settings.current_resolution_index.min(resolutions.len() - 1);
 
     let (width, height) = resolutions[resolution_index];
 
     let mode = match settings.current_display_mode_index {
-        0 => bevy::window::WindowMode::Fullscreen(MonitorSelection::Current, bevy::window::VideoModeSelection::Current,),
+        0 => bevy::window::WindowMode::Fullscreen(
+            MonitorSelection::Current,
+            bevy::window::VideoModeSelection::Current,
+        ),
         1 => bevy::window::WindowMode::BorderlessFullscreen(MonitorSelection::Current),
         2 => bevy::window::WindowMode::Windowed,
         _ => bevy::window::WindowMode::Windowed,
@@ -642,11 +605,7 @@ fn initialize_settings_from_window(
     let width = window.resolution.width();
     let height = window.resolution.height();
 
-    let resolutions = [
-        (1280.0, 720.0),
-        (1600.0, 900.0),
-        (1920.0, 1080.0),
-    ];
+    let resolutions = [(1280.0, 720.0), (1600.0, 900.0), (1920.0, 1080.0)];
 
     if let Some(index) = resolutions
         .iter()
