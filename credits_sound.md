@@ -1,7 +1,7 @@
 # Sound Credits
 
 This game uses the sound effects listed below.
-Some sounds were modified (trimmed, volume/pitch adjusted, and/or converted to OGG Vorbis).
+Some sounds were modified (trimmed, volume/pitch adjusted, and/or converted to OGG Vorbis) using [Audacity](https://www.audacityteam.org/).
 
 ## Sounds under CC BY (attribution required)
 
