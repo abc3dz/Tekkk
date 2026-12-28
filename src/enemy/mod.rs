@@ -27,3 +27,6 @@ pub mod lg_kooku_cpn;
 
 pub mod vn_dada;
 pub use vn_dada::*;
+pub mod vn_manis;
+pub use vn_manis::*;
+pub mod vn_manis_cpn;

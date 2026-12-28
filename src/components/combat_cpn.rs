@@ -183,6 +183,14 @@ impl BaseStats {
         critical_rate: 0.7,
         critical_damage: 2.0,
     };
+    pub const MANIS: Self = Self {
+        max_hp: 160.0,
+        max_mp: 0.0,
+        attack: 13.0,
+        defense: 8.0,
+        critical_rate: 0.2,
+        critical_damage: 1.0,
+    };
 }
 
 #[derive(Debug, Default, Clone, Copy)]
@@ -332,6 +340,13 @@ impl ElementExpReward {
         wind: ExpRange::new(3, 3),
         earth: ExpRange::new(0, 0),
         inw: ExpRange::new(2,2),
+    };
+    pub const MANIS: Self = Self {
+        water: ExpRange::new(0, 0),
+        fire: ExpRange::new(10, 10),
+        wind: ExpRange::new(0,0),
+        earth: ExpRange::new(1, 1),
+        inw: ExpRange::new(1,1),
     };
 }
 
