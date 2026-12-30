@@ -12,16 +12,16 @@ pub fn spawn_structure_roof(
 ) -> Entity {
     commands
         .spawn((
-            Boat,
+            StructureRoof,
             Name::new("StructureRoof"),
             RigidBody::Dynamic,
             transform,
             Visibility::default(),
             DespawnOnExit(scene),
         ))
-        .with_children(|boat| {
+        .with_children(|structure_roof| {
             // โมเดลเรือ อยู่ที่ origin ของเรือ
-            boat.spawn((
+            structure_roof.spawn((
                 SceneRoot(
                     asset_server
                         .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/Structure-Roof.glb")),
@@ -29,9 +29,9 @@ pub fn spawn_structure_roof(
                 ApplyToonMaterial,
                 Transform::default(),
             ));
-            boat.spawn((
+            structure_roof.spawn((
                 Collider::cuboid(1.6, 0.5, 1.6),
-                Transform::from_xyz(-3.0, -0.3, -15.0),
+                Transform::from_xyz(0.0,0.0,0.0),
             ));
         })
         .id()

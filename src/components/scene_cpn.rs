@@ -70,6 +70,15 @@ pub struct EaterEgg;
 
 #[derive(Component)]
 pub struct Boat;
+#[derive(Component)]
+pub struct LotusFlower;
+#[derive(Component)]
+pub struct LotusLeaf;
+#[derive(Component)]
+pub struct StructureRoof;
+#[derive(Component)]
+pub struct StructurePf;
+
 
 #[derive(Component)]
 pub struct MysticBackground;

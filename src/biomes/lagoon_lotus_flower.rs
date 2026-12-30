@@ -12,15 +12,15 @@ pub fn spawn_lotus_flower(
 ) -> Entity {
     commands
         .spawn((
-            Boat,
+            LotusFlower,
             Name::new("LotusFlower"),
             RigidBody::Dynamic,
             transform,
             Visibility::default(),
             DespawnOnExit(scene),
         ))
-        .with_children(|boat| {
-            boat.spawn((
+        .with_children(|lotus_flower| {
+            lotus_flower.spawn((
                 SceneRoot(
                     asset_server
                         .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/Lotus_Flower.glb")),
@@ -28,9 +28,9 @@ pub fn spawn_lotus_flower(
                 ApplyToonMaterial,
                 Transform::default(),
             ));
-            boat.spawn((
+            lotus_flower.spawn((
                 Collider::cuboid(1.6, 0.5, 1.6),
-                Transform::from_xyz(0.0, -0.3, 0.0),
+                Transform::from_xyz(0.0, 0.0, 0.0),
             ));
         })
         .id()

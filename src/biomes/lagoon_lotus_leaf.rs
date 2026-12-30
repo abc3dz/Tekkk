@@ -12,15 +12,15 @@ pub fn spawn_lotus_leaf(
 ) -> Entity {
     commands
         .spawn((
-            Boat,
+            LotusLeaf,
             Name::new("LotusLeaf"),
             RigidBody::Dynamic,
             transform,
             Visibility::default(),
             DespawnOnExit(scene),
         ))
-        .with_children(|boat| {
-            boat.spawn((
+        .with_children(|lotus_leaf| {
+            lotus_leaf.spawn((
                 SceneRoot(
                     asset_server
                         .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/Lotus_Leaf.glb")),
@@ -28,7 +28,7 @@ pub fn spawn_lotus_leaf(
                 ApplyToonMaterial,
                 Transform::default(),
             ));
-            boat.spawn((
+            lotus_leaf.spawn((
                 Collider::cuboid(1.6, 0.5, 1.6),
                 Transform::from_xyz(0.0, -0.3, 0.0),
             ));
