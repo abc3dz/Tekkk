@@ -20,11 +20,10 @@ pub fn spawn_lotus_leaf(
             DespawnOnExit(scene),
         ))
         .with_children(|boat| {
-            // โมเดลเรือ อยู่ที่ origin ของเรือ
             boat.spawn((
                 SceneRoot(
                     asset_server
-                        .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/LotusLeaf.glb")),
+                        .load(GltfAssetLabel::Scene(0).from_asset("maps/LagoonObj/Lotus_Leaf.glb")),
                 ),
                 ApplyToonMaterial,
                 Transform::default(),

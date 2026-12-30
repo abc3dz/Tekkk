@@ -5,6 +5,8 @@ use bevy::prelude::*;
 
 use super::lagoon_boat::*;
 use super::lagoon_lotus_leaf::*;
+use super::lagoon_lotus_flower::*;
+use super::lagoon_lotus_structure_roof::*;
 
 // ตรวจว่าผู้เล่นเดินเข้าใกล้ประตูไป Lagoon หรือยัง
 pub fn check_warp_to_lagoon(
@@ -65,6 +67,18 @@ pub fn spawn_lagoon(mut commands: Commands, asset_server: Res<AssetServer>) {
         &mut commands,
         &asset_server,
         Transform::from_xyz(3.0, 3.0, -25.0),
+        GameScene::Lagoon,
+    );
+    spawn_lotus_flower(
+        &mut commands,
+        &asset_server,
+        Transform::from_xyz(4.0, 3.0, -25.0),
+        GameScene::Lagoon,
+    );
+    spawn_structure_roof(
+        &mut commands,
+        &asset_server,
+        Transform::from_xyz(-3.0, 3.0, -15.0),
         GameScene::Lagoon,
     );
     //ground island left 1
@@ -193,4 +207,57 @@ fn spawn_ground_colliders(commands: &mut Commands) {
         Transform::from_xyz(0.0, -2.5, -30.0),
         DespawnOnExit(GameScene::Lagoon),
     ));
+}
+pub fn spawn_portal_to_volcano_in_lagoon(
+    mut commands: Commands,
+    mut meshes: ResMut<Assets<Mesh>>,
+    mut materials: ResMut<Assets<StandardMaterial>>,
+) {
+    let portal_position = Vec3::new(0.0, 1.0, -10.0);
+
+    let mesh = meshes.add(Cuboid::new(2.0, 3.0, 0.4));
+
+    let material = materials.add(StandardMaterial {
+        base_color: Color::srgba(1.0, 0.35, 0.10, 0.80),
+        alpha_mode: AlphaMode::Blend,
+        perceptual_roughness: 0.2,
+        metallic: 0.1,
+        ..default()
+    });
+
+    commands.spawn((
+        Mesh3d(mesh),
+        MeshMaterial3d(material),
+        Transform::from_translation(portal_position),
+        WarpToVolcano,
+        CurrentScene,
+    ));
+}
+const WARP_DISTANCE: f32 = 1.0;
+
+pub fn check_warp_to_volcano(
+    player_query: Query<&Transform, With<Player>>,
+    warp_query: Query<&Transform, With<WarpToVolcano>>,
+    mut next_state: ResMut<NextState<GameScene>>,
+) {
+    let Ok(player_tf) = player_query.single() else {
+        return;
+    };
+
+    for warp_tf in &warp_query {
+        let distance = player_tf.translation.distance(warp_tf.translation);
+
+        if distance < WARP_DISTANCE {
+            next_state.set(GameScene::LoadingVolcano);
+        }
+    }
+}
+pub fn go_to_volcano(
+    mut next_state: ResMut<NextState<GameScene>>,
+    mut scene_spawn: ResMut<SceneSpawnPoint>,
+) {
+    scene_spawn.position = Some(Vec3::new(0.0, 5.0, 0.0));
+    next_state.set(GameScene::Volcano);
+
+    println!("Entering Volcano");
 }
