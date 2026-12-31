@@ -6,7 +6,8 @@ use bevy::prelude::*;
 use super::lagoon_boat::*;
 use super::lagoon_lotus_leaf::*;
 use super::lagoon_lotus_flower::*;
-use super::lagoon_lotus_structure_roof::*;
+use super::lagoon_structure_roof::*;
+use super::lagoon_structure_pf::*;
 
 // ตรวจว่าผู้เล่นเดินเข้าใกล้ประตูไป Lagoon หรือยัง
 pub fn check_warp_to_lagoon(
@@ -72,15 +73,22 @@ pub fn spawn_lagoon(mut commands: Commands, asset_server: Res<AssetServer>) {
     spawn_lotus_flower(
         &mut commands,
         &asset_server,
-        Transform::from_xyz(4.0, 3.0, -25.0),
+        Transform::from_xyz(5.0, 3.0, -30.0),
         GameScene::Lagoon,
     );
     spawn_structure_roof(
         &mut commands,
         &asset_server,
-        Transform::from_xyz(-3.0, 3.0, -15.0),
+        Transform::from_xyz(-5.0, 3.0, -15.0),
         GameScene::Lagoon,
     );
+    spawn_structure_pf(
+        &mut commands,
+        &asset_server,
+        Transform::from_xyz(65.0, 3.0, -95.0),
+        GameScene::Lagoon,
+    );
+    
     //ground island left 1
     commands.spawn((
         RigidBody::Static,
@@ -213,27 +221,26 @@ pub fn spawn_portal_to_volcano_in_lagoon(
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    let portal_position = Vec3::new(0.0, 1.0, -10.0);
+    let portal_position = Vec3::new(10.0, 1.0, -10.0);
 
-    let mesh = meshes.add(Cuboid::new(2.0, 3.0, 0.4));
+    // let mesh = meshes.add(Cuboid::new(2.0, 3.0, 0.4));
 
-    let material = materials.add(StandardMaterial {
-        base_color: Color::srgba(1.0, 0.35, 0.10, 0.80),
-        alpha_mode: AlphaMode::Blend,
-        perceptual_roughness: 0.2,
-        metallic: 0.1,
-        ..default()
-    });
+    // let material = materials.add(StandardMaterial {
+    //     base_color: Color::srgba(1.0, 0.35, 0.10, 0.80),
+    //     alpha_mode: AlphaMode::Blend,
+    //     perceptual_roughness: 0.2,
+    //     metallic: 0.1,
+    //     ..default()
+    // });
 
     commands.spawn((
-        Mesh3d(mesh),
-        MeshMaterial3d(material),
+        // Mesh3d(mesh),
+        // MeshMaterial3d(material),
         Transform::from_translation(portal_position),
         WarpToVolcano,
         CurrentScene,
     ));
 }
-const WARP_DISTANCE: f32 = 1.0;
 
 pub fn check_warp_to_volcano(
     player_query: Query<&Transform, With<Player>>,
@@ -247,7 +254,7 @@ pub fn check_warp_to_volcano(
     for warp_tf in &warp_query {
         let distance = player_tf.translation.distance(warp_tf.translation);
 
-        if distance < WARP_DISTANCE {
+        if distance < 1.0 {
             next_state.set(GameScene::LoadingVolcano);
         }
     }

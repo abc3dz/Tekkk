@@ -4,6 +4,11 @@ use bevy::{gltf::GltfAssetLabel, prelude::*};
 use crate::cel_shader::*;
 use crate::components::*;
 
+const LOTUS_FLOWER_COLLIDERS: [(Vec3, Vec3); 2] = [
+    (Vec3::new(0.7, 0.7, 0.7), Vec3::new(0.0, 1.5, 0.0)), // petal
+    (Vec3::new(0.4, 1.5, 0.5), Vec3::new(0.0, 0.1, 0.0)), // brush
+];
+
 pub fn spawn_lotus_flower(
     commands: &mut Commands,
     asset_server: &AssetServer,
@@ -28,10 +33,13 @@ pub fn spawn_lotus_flower(
                 ApplyToonMaterial,
                 Transform::default(),
             ));
-            lotus_flower.spawn((
-                Collider::cuboid(1.6, 0.5, 1.6),
-                Transform::from_xyz(0.0, 0.0, 0.0),
-            ));
+            
+            for (half, offset) in LOTUS_FLOWER_COLLIDERS {
+                lotus_flower.spawn((
+                    Collider::cuboid(half.x, half.y, half.z),
+                    Transform::from_translation(offset),
+                ));
+            }
         })
         .id()
 }

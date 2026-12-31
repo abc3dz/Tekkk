@@ -11,7 +11,7 @@ const SPENG_GLTF: &str = "friends/SpengM2M.glb";
 const SPENG_IDLE_INDEX: usize = 0;
 
 /// ตำแหน่งใน Lagoon (ในกรง)
-const SPENG_LAGOON_POS: Vec3 = Vec3::new(10.78, SPENG_BODY_Y, -148.4);
+const SPENG_LAGOON_POS: Vec3 = Vec3::new(28.1, SPENG_BODY_Y, -146.7);
 /// ตำแหน่งที่ Hub หลังถูกช่วย
 const SPENG_HUB_POS: Vec3 = Vec3::new(-3.0, 2.0, 2.0);
 

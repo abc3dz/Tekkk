@@ -12,7 +12,7 @@ use crate::player::*;
 use crate::camera::*;
 use crate::pause_menu::GameMode;
 
-const KOOKU_SPAWN_POSITION: Vec3 = Vec3::new(-56.0, 0.0, -27.35);
+const KOOKU_SPAWN_POSITION: Vec3 = Vec3::new(-70.0, 2.0, -135.0);
 const KOOKU_CHASE_RANGE: f32 = 10.0;
 const KOOKU_STOP_DISTANCE: f32 = 1.0;
 const KOOKU_RETURN_STOP_DISTANCE: f32 = 0.25;
