@@ -216,26 +216,11 @@ fn spawn_ground_colliders(commands: &mut Commands) {
         DespawnOnExit(GameScene::Lagoon),
     ));
 }
-pub fn spawn_portal_to_volcano_in_lagoon(
-    mut commands: Commands,
-    mut meshes: ResMut<Assets<Mesh>>,
-    mut materials: ResMut<Assets<StandardMaterial>>,
-) {
+pub fn spawn_portal_to_volcano_in_lagoon(mut commands: Commands) {
     let portal_position = Vec3::new(10.0, 1.0, -10.0);
 
-    // let mesh = meshes.add(Cuboid::new(2.0, 3.0, 0.4));
-
-    // let material = materials.add(StandardMaterial {
-    //     base_color: Color::srgba(1.0, 0.35, 0.10, 0.80),
-    //     alpha_mode: AlphaMode::Blend,
-    //     perceptual_roughness: 0.2,
-    //     metallic: 0.1,
-    //     ..default()
-    // });
-
     commands.spawn((
-        // Mesh3d(mesh),
-        // MeshMaterial3d(material),
+        Collider::cuboid(1.0, 1.5, 0.2),
         Transform::from_translation(portal_position),
         WarpToVolcano,
         CurrentScene,

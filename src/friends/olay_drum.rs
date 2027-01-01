@@ -24,7 +24,7 @@ pub enum OlayHome {
 
 #[derive(Component, Debug)]
 pub struct FriendOlayDrum;
-
+#[allow(dead_code)]
 #[derive(Component)]
 pub struct OlayAnimationTarget {
     pub root: Entity,

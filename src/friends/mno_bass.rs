@@ -27,7 +27,7 @@ pub enum MnoHome {
 
 #[derive(Component, Debug)]
 pub struct FriendMnoBass;
-
+#[allow(dead_code)]
 #[derive(Component)]
 pub struct MnoAnimationTarget {
     pub root: Entity,

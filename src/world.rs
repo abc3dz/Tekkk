@@ -36,6 +36,7 @@ impl Plugin for WorldPlugin {
             //volcano
             .add_plugins(VnDadaPlugin)
             .add_plugins(VnManisPlugin)
+            .add_plugins(IchuenTurntablePlugin)
             //start
             .add_systems(OnEnter(GameScene::LoadingHub), spawn_loading_ui)
             .add_systems(Update, go_to_hub.run_if(in_state(GameScene::LoadingHub)))
